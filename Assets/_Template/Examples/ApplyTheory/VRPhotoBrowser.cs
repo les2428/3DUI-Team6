@@ -19,7 +19,7 @@ public class VRPhotoBrowser : MonoBehaviour
         {
             var btn = Instantiate(thumbnailPrefab, gridParent);
             btn.GetComponentInChildren<RawImage>().texture = photos[i];
-            int idx = i; // wichtig für die Lambda-Funktion
+            int idx = i;
             btn.onClick.AddListener(() => ShowIndex(idx));
         }
 
@@ -31,16 +31,23 @@ public class VRPhotoBrowser : MonoBehaviour
     public void ShowIndex(int i)
     {
         if (current.Length == 0) return;
-        index = (i + current.Length) % current.Length; // springt am Ende herum
+        index = (i + current.Length) % current.Length;
         preview.texture = current[index];
     }
 
     public void Next() => ShowIndex(index + 1);
     public void Previous() => ShowIndex(index - 1);
 
+    public void Close()
+    {
+        Debug.Log("Close aufgerufen");
+        gameObject.SetActive(false);
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.RightArrow)) Next();
         if (Input.GetKeyDown(KeyCode.LeftArrow)) Previous();
+        if (Input.GetKeyDown(KeyCode.C)) Close();
     }
 }
