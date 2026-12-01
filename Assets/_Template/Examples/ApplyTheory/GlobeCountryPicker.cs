@@ -15,6 +15,8 @@ public class GlobeCountryPicker : MonoBehaviour
     [SerializeField] private VRPhotoBrowser photoBrowser;
     [SerializeField] private CountryHotspot[] countries;
 
+    public CountryHotspot[] Countries => countries;
+
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
